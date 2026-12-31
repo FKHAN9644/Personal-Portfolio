@@ -68,13 +68,6 @@ ul {
   align-items: center;
   justify-content: center;
   margin-top: 2rem; /* Add spacing above the education section */
-  margin-right: 6rem ;
-}
-
-.logo {
-  width: 100px; /* Increase size */
-  height: auto;
-  margin-right: 1.5rem;
 }
 
 .educationDetails {

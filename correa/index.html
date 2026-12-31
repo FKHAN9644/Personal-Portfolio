@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Correa Chat</title>
   <link rel="stylesheet" href="elements/dark-switch.css" />
   <style>
@@ -101,6 +102,15 @@
       font-family: inherit;
     }
 
+    .notice {
+      margin: 0;
+      padding: 0.25rem 0.75rem 0.5rem;
+      font-size: 0.8rem;
+      color: #767676;
+      text-align: center;
+      background-color: var(--chat-bg);
+    }
+
     #send-btn {
       padding: 0.75rem 1.25rem;
       border-radius: 8px;
@@ -175,135 +185,25 @@
 </head>
 <body>
   <label class="switch">
-    <input type="checkbox" id="switch" />
+    <input type="checkbox" id="switch" aria-label="Dark mode" />
     <div class="sunmoon"></div>
     <div class="border"></div>
     <div class="clouds">
-      <img src="elements/cloud_1.svg" class="cloud cloud-1" />
-      <img src="elements/cloud_2.svg" class="cloud cloud-2" />
-      <img src="elements/cloud_3.svg" class="cloud cloud-3" />
-      <img src="elements/cloud_4.svg" class="cloud cloud-4" />
-      <img src="elements/stars.svg" class="stars" />
+      <img src="elements/cloud_1.svg" class="cloud cloud-1" alt="" />
+      <img src="elements/cloud_2.svg" class="cloud cloud-2" alt="" />
+      <img src="elements/cloud_3.svg" class="cloud cloud-3" alt="" />
+      <img src="elements/cloud_4.svg" class="cloud cloud-4" alt="" />
+      <img src="elements/stars.svg" class="stars" alt="" />
     </div>
   </label>
   <header class="title">Talk to Correa<span class="cursor"></span></header>
   <div id="messages" class="messages-container"></div>
   <div class="input-container">
-    <textarea id="prompt" rows="1" placeholder="Type your message..."></textarea>
+    <textarea id="prompt" aria-label="Message" rows="1" placeholder="Type your message..."></textarea>
     <button id="send-btn">Send</button>
   </div>
+  <p class="notice">Correa is an AI and can be wrong. Don't share sensitive information or rely on its answers as professional advice.</p>
 
-  <script>
-    function applyUserPreferences(responseText) {
-      // Font change
-      const fontMatch = responseText.match(/(?:font|text) to ['"]?([\w\s]+)['"]?/i);
-      if (fontMatch) {
-        const quirky = fontMatch[1].trim();
-        document.body.style.transition = 'font-family 1s ease';
-        document.body.style.fontFamily = `"${quirky}", sans-serif`;
-        document.body.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(2deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0deg)' }], {
-          duration: 300,
-          iterations: 1
-        });
-      }
-    }
-
-    function setBackgroundColorFromUser(inputText) {
-  const colorRegex = /(set|change)\s+(the\s+)?background\s+(color\s+)?to\s+([\w\s#()%,.-]+)/i;
-  const match = inputText.match(colorRegex);
-
-  if (match) {
-    const color = match[4].trim().toLowerCase();
-    const testEl = document.createElement('div');
-    document.body.appendChild(testEl);
-    testEl.style.backgroundColor = color;
-    const isValid = !!testEl.style.backgroundColor;
-    testEl.remove();
-
-    if (isValid) {
-      const isDark = document.body.classList.contains('dark');
-      const targetVar = isDark ? '--user-background-dark' : '--user-background-light';
-      document.documentElement.style.setProperty(targetVar, color);
-
-      // force update to --user-background
-      document.documentElement.style.setProperty('--user-background',
-        getComputedStyle(document.documentElement).getPropertyValue(targetVar).trim()
-      );
-
-      console.log(`✅ ${targetVar} updated to: ${color}`);
-    } else {
-      console.warn(`❌ "${color}" is not a valid CSS color.`);
-    }
-  }
-}
-
-    document.getElementById('send-btn').addEventListener('click', async () => {
-      const promptInput = document.getElementById('prompt');
-      const message = promptInput.value.trim();
-      if (!message) return;
-
-      const messagesDiv = document.getElementById('messages');
-      messagesDiv.innerHTML += `<div class="message user">${message}</div>`;
-      promptInput.value = '';
-
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: message })
-        });
-        const data = await res.json();
-        const responseContainer = document.createElement('div');
-        responseContainer.className = 'message assistant';
-        // responseContainer.innerHTML = `<span class="assistant">Correa:</span> `;
-        messagesDiv.appendChild(responseContainer);
-        typeResponse(responseContainer, data.reply);
-        messagesDiv.scrollTop = messagesDiv.scrollHeight;
-      } catch (err) {
-        messagesDiv.innerHTML += `<div class="message"><span class="assistant">Correa:</span> Error reaching backend.</div>`;
-      }
-    });
-
-    function typeResponse(container, text, delay = 30) {
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i < text.length) {
-          container.innerHTML += text.charAt(i);
-          i++;
-          const messagesDiv = document.getElementById('messages');
-          messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        } else {
-          clearInterval(interval);
-          applyUserPreferences(text);
-          setBackgroundColorFromUser(text);
-        }
-      }, delay);
-    }
-
-    document.getElementById('prompt').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        document.getElementById('send-btn').click();
-      }
-    });
-
-    const toggle = document.getElementById('switch');
-    const prefersDark = localStorage.getItem('theme') === 'dark';
-
-    if (prefersDark) {
-      document.body.classList.add('dark');
-      toggle.checked = true;
-    }
-
-    toggle.addEventListener('change', () => {
-      if (toggle.checked) {
-        document.body.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.body.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      }
-    });
-  </script>
+  <script src="elements/chat.js"></script>
 </body>
 </html>

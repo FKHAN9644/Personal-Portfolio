@@ -1,6 +1,4 @@
 /* src/index.css */
-@import url('https://use.typekit.net/cfo5ffp.css');
-
 body {
   font-family: 'futura-pt', sans-serif;
   margin: 0;
@@ -9,3 +7,12 @@ body {
 }
 
 /* Other global styles */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

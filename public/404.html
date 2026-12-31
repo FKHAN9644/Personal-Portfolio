@@ -1,17 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; URL='./index.html'" />
-    <script type="text/javascript">
-      // Capture the original path from the URL
-      var redirectUrl = window.location.pathname;
-
-      // Redirect to the index.html with the original path
-      window.location.replace("/index.html?redirect=" + redirectUrl);
-    </script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Faraz Khan | Redirecting</title>
+    <script src="/redirect.js"></script>
   </head>
   <body>
-    <p>If you are not redirected automatically, follow this <a href="./index.html">link</a>.</p>
+    <p>If you are not redirected automatically, <a href="/">go to the home page</a>.</p>
   </body>
 </html>
