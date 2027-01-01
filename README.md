@@ -2,17 +2,6 @@
 
 Welcome to my personal portfolio website. This website showcases my projects, skills, and experiences.
 
-## Table of Contents
-
-- [About](#about)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
-
 ## About
 
 This is a personal portfolio website built with React. It includes sections for About Me, Projects, Resume, and Contact. The website is designed to be responsive and includes a hamburger menu for mobile devices.
@@ -28,10 +17,21 @@ This is a personal portfolio website built with React. It includes sections for 
 
 ## Design
 - The favicon and art assets were designed by me personally. 
-- Logos are of their respected rights holders (LinkedIN and Github are both trademarks and brands owned by Microsoft Corp, The Ohio State Seal is Owned by The Ohio State University) 
+- Logos are of their respected rights holders (LinkedIn and GitHub are trademarks owned by Microsoft Corp.)
 
 ### Prerequisites
 
-- Node.js and npm installed on your machine.
+- Node.js 22.12 or newer, and npm.
 
+### Setup
 
+1. `npm ci`
+2. Copy `.env.example` to `.env` and add the EmailJS IDs.
+3. `npm start` runs the site locally. `npm test` runs the tests.
+4. `npm run deploy` builds the site and publishes it to the `gh-pages` branch.
+
+The content security policy is in `vite.config.js`. Any new third-party service must be allowed there and listed in `src/Components/Privacy.jsx`.
+
+## License
+
+All rights reserved. See [LICENSE](LICENSE).

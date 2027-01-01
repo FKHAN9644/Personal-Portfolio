@@ -22,7 +22,6 @@ function Projects() {
     <div className={`${styles.projects} ${projectsVisible ? styles.fadeIn : ''}`} ref={projectsRef}>
       <Helmet>
         <title>Faraz Khan | Projects</title>
-        <link rel="icon" type="image/x-icon" href="favicon.ico" />
       </Helmet>
       <h2>Projects</h2>
 

@@ -11,13 +11,15 @@ function HamburgerMenu() {
 
   return (
     <div className={styles.hamburgerMenu}>
-      <div className={styles.hamburgerIcon} onClick={toggleMenu}>
-        <div className={isOpen ? `${styles.bar} ${styles.bar1}` : styles.bar}></div>
-        <div className={isOpen ? `${styles.bar} ${styles.bar2}` : styles.bar}></div>
-        <div className={isOpen ? `${styles.bar} ${styles.bar3}` : styles.bar}></div>
-      </div>
+      <button type="button" className={styles.hamburgerIcon} onClick={toggleMenu} aria-label="Menu" aria-expanded={isOpen}>
+        <span className={isOpen ? `${styles.bar} ${styles.bar1}` : styles.bar}></span>
+        <span className={isOpen ? `${styles.bar} ${styles.bar2}` : styles.bar}></span>
+        <span className={isOpen ? `${styles.bar} ${styles.bar3}` : styles.bar}></span>
+      </button>
       <ul className={isOpen ? `${styles.menu} ${styles.menuOpen}` : styles.menu}>
-        <li className={styles.closeIcon} onClick={toggleMenu}>X</li>
+        <li className={styles.closeIcon}>
+          <button type="button" onClick={toggleMenu} aria-label="Close menu">X</button>
+        </li>
         <li><Link to="/" onClick={toggleMenu}>Home</Link></li>
         <li><Link to="/about" onClick={toggleMenu}>About Me</Link></li>
         <li><Link to="/projects" onClick={toggleMenu}>Projects</Link></li>

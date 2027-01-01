@@ -1,0 +1,20 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 1rem;
+  background-color: black;
+  color: #ddd;
+  font-size: 1rem;
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer a {
+  color: white;
+  text-decoration: underline;
+}

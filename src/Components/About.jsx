@@ -11,7 +11,6 @@ function About() {
     <div className={styles.about} ref={aboutRef}>
       <Helmet>
         <title>Faraz Khan | About Me</title>
-        <link rel="icon" type="image/x-icon" href="favicon.ico" />
       </Helmet>
       <div className={`${styles.content} ${aboutVisible ? styles.fadeIn : ''}`}>
         <h2>About Me</h2>
@@ -42,7 +41,6 @@ function About() {
 
         <h3>Education</h3>
         <div className={styles.education}>
-          <img src="/osu-seal.png" alt="The Ohio State University" className={styles.logo} />
           <div className={styles.educationDetails}>
             <p>The Ohio State University</p>
             <p>B.S. Computer and Information Science</p>

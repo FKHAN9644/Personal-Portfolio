@@ -33,7 +33,6 @@ function Home() {
     <div className={styles.home}>
        <Helmet>
         <title>Faraz Khan | Home</title>
-        <link rel="icon" type="image/x-icon" href="favicon.ico" />
       </Helmet>
       <div
         ref={introRef}
